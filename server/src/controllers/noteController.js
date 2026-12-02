@@ -11,5 +11,8 @@ export async function listNotesController(request, response) {
 }
 
 export async function createNoteController(request, response) {
-  response.status(201).json({ success: true, data: await createNote(request.params.id, request.validated.content) });
+  response.status(201).json({
+    success: true,
+    data: await createNote(request.params.id, request.validated.content),
+  });
 }

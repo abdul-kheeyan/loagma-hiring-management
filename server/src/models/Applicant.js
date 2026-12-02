@@ -15,9 +15,11 @@ applicantSchema.index({ normalizedEmail: 1 }, { unique: true });
 
 applicantSchema.pre("validate", function normalizeApplicantEmail() {
   if (this.email) {
+    // Keep the lookup key consistent with the stored email address.
     this.email = this.email.trim().toLowerCase();
     this.normalizedEmail = this.email;
   }
 });
 
-export const Applicant = mongoose.models.Applicant ?? mongoose.model("Applicant", applicantSchema);
+export const Applicant = mongoose.models.Applicant
+  ?? mongoose.model("Applicant", applicantSchema);

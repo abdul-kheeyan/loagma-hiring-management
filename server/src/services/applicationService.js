@@ -101,7 +101,12 @@ export async function listApplications(query) {
   const total = result.total[0]?.count ?? 0;
   return {
     items,
-    pagination: { page: query.page, limit: query.limit, total, totalPages: Math.ceil(total / query.limit) },
+    pagination: {
+      page: query.page,
+      limit: query.limit,
+      total,
+      totalPages: Math.ceil(total / query.limit),
+    },
   };
 }
 
@@ -165,7 +170,13 @@ export async function changeApplicationStage(applicationId, stageKey) {
 
 /** Resolves local resume files only within the server-configured upload directory. */
 export function getLocalResumeFile(application) {
-  if (!application.resume || application.resume.storageType !== "local" || !application.resume.storedFilename) return null;
+  if (
+    !application.resume
+    || application.resume.storageType !== "local"
+    || !application.resume.storedFilename
+  ) {
+    return null;
+  }
   const uploadDirectory = environment.uploadDirectory;
   const resolvedPath = path.resolve(uploadDirectory, application.resume.storedFilename);
   if (path.dirname(resolvedPath) !== uploadDirectory || !fs.existsSync(resolvedPath)) return null;

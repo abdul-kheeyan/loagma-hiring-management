@@ -12,7 +12,12 @@ const uploadDirectory = process.env.UPLOAD_DIRECTORY ?? "uploads/resumes";
 export const environment = {
   port: Number(process.env.PORT ?? 5000),
   mongoUri: process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017/loagma_ats",
-  corsOrigins: (process.env.CORS_ORIGINS ?? "http://localhost:5173").split(",").map((origin) => origin.trim()).filter(Boolean),
+  corsOrigins: (process.env.CORS_ORIGINS ?? "http://localhost:5173")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
   adminName: process.env.ADMIN_NAME ?? "Loagma Hiring Team",
-  uploadDirectory: path.isAbsolute(uploadDirectory) ? uploadDirectory : path.resolve(serverRoot, uploadDirectory),
+  uploadDirectory: path.isAbsolute(uploadDirectory)
+    ? uploadDirectory
+    : path.resolve(serverRoot, uploadDirectory),
 };

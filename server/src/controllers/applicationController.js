@@ -22,8 +22,16 @@ export const applicationListSchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).optional().default(20),
   sort: z.enum(["newest", "oldest"]).optional().default("newest"),
 }).superRefine((query, context) => {
-  if (query.startDate && query.endDate && new Date(query.startDate) > new Date(query.endDate)) {
-    context.addIssue({ code: "custom", path: ["endDate"], message: "End date must be on or after start date" });
+  if (
+    query.startDate
+    && query.endDate
+    && new Date(query.startDate) > new Date(query.endDate)
+  ) {
+    context.addIssue({
+      code: "custom",
+      path: ["endDate"],
+      message: "End date must be on or after start date",
+    });
   }
 });
 
@@ -38,7 +46,10 @@ export async function getApplicationController(request, response) {
 }
 
 export async function changeStageController(request, response) {
-  response.json({ success: true, data: await changeApplicationStage(request.params.id, request.validated.stage) });
+  response.json({
+    success: true,
+    data: await changeApplicationStage(request.params.id, request.validated.stage),
+  });
 }
 
 /** Streams a server-managed resume or redirects to an external resume URL. */
@@ -53,7 +64,10 @@ export async function getResumeController(request, response) {
   }
   const filePath = getLocalResumeFile(application);
   if (!filePath) throw new AppError(404, "RESUME_NOT_AVAILABLE", "Resume file is missing or unavailable");
-  response.download(filePath, application.resume.originalFilename ?? path.basename(filePath));
+  response.download(
+    filePath,
+    application.resume.originalFilename ?? path.basename(filePath),
+  );
 }
 
 /** Replaces an application's resume with one validated local upload. */

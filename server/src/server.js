@@ -6,7 +6,9 @@ import { createApp } from "./app.js";
 async function startServer() {
   await connectDatabase();
   const app = createApp();
-  app.listen(environment.port, "127.0.0.1", () => console.log(`Loagma ATS API listening on port ${environment.port}`));
+  app.listen(environment.port, "127.0.0.1", () => {
+    console.log(`Loagma ATS API listening on port ${environment.port}`);
+  });
 }
 
 startServer().catch((error) => {

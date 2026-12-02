@@ -13,16 +13,40 @@ import {
   stageChangeSchema,
   uploadResumeController,
 } from "../controllers/applicationController.js";
-import { createNoteController, createNoteSchema, listNotesController } from "../controllers/noteController.js";
+import {
+  createNoteController,
+  createNoteSchema,
+  listNotesController,
+} from "../controllers/noteController.js";
 import { getTimelineController } from "../controllers/activityController.js";
 
 export const applicationRoutes = Router();
 
-applicationRoutes.get("/", validate(applicationListSchema, "query"), asyncHandler(listApplicationsController));
+applicationRoutes.get(
+  "/",
+  validate(applicationListSchema, "query"),
+  asyncHandler(listApplicationsController),
+);
 applicationRoutes.get("/:id", validate(idParamsSchema, "params"), asyncHandler(getApplicationController));
 applicationRoutes.get("/:id/resume", validate(idParamsSchema, "params"), asyncHandler(getResumeController));
-applicationRoutes.post("/:id/resume", validate(idParamsSchema, "params"), resumeUpload.single("resume"), verifyResumeFile, asyncHandler(uploadResumeController));
-applicationRoutes.patch("/:id/stage", validate(idParamsSchema, "params"), validate(stageChangeSchema), asyncHandler(changeStageController));
+applicationRoutes.post(
+  "/:id/resume",
+  validate(idParamsSchema, "params"),
+  resumeUpload.single("resume"),
+  verifyResumeFile,
+  asyncHandler(uploadResumeController),
+);
+applicationRoutes.patch(
+  "/:id/stage",
+  validate(idParamsSchema, "params"),
+  validate(stageChangeSchema),
+  asyncHandler(changeStageController),
+);
 applicationRoutes.get("/:id/notes", validate(idParamsSchema, "params"), asyncHandler(listNotesController));
-applicationRoutes.post("/:id/notes", validate(idParamsSchema, "params"), validate(createNoteSchema), asyncHandler(createNoteController));
+applicationRoutes.post(
+  "/:id/notes",
+  validate(idParamsSchema, "params"),
+  validate(createNoteSchema),
+  asyncHandler(createNoteController),
+);
 applicationRoutes.get("/:id/timeline", validate(idParamsSchema, "params"), asyncHandler(getTimelineController));

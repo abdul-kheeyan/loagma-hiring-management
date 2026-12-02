@@ -34,16 +34,40 @@ export async function getDashboardStats() {
           _id: null,
           totalApplications: { $sum: 1 },
           newApplications: {
-            $sum: { $cond: [{ $eq: ["$currentStageDefinition.category", "new"] }, 1, 0] },
+            $sum: {
+              $cond: [
+                { $eq: ["$currentStageDefinition.category", "new"] },
+                1,
+                0,
+              ],
+            },
           },
           shortlistedApplicantIds: {
-            $addToSet: { $cond: [{ $eq: ["$currentStageDefinition.category", "shortlisted"] }, "$applicant", null] },
+            $addToSet: {
+              $cond: [
+                { $eq: ["$currentStageDefinition.category", "shortlisted"] },
+                "$applicant",
+                null,
+              ],
+            },
           },
           interviewApplicantIds: {
-            $addToSet: { $cond: [{ $eq: ["$currentStageDefinition.category", "interview"] }, "$applicant", null] },
+            $addToSet: {
+              $cond: [
+                { $eq: ["$currentStageDefinition.category", "interview"] },
+                "$applicant",
+                null,
+              ],
+            },
           },
           rejectedApplicantIds: {
-            $addToSet: { $cond: [{ $eq: ["$currentStageDefinition.category", "rejected"] }, "$applicant", null] },
+            $addToSet: {
+              $cond: [
+                { $eq: ["$currentStageDefinition.category", "rejected"] },
+                "$applicant",
+                null,
+              ],
+            },
           },
         },
       },
@@ -52,9 +76,15 @@ export async function getDashboardStats() {
           _id: 0,
           totalApplications: 1,
           newApplications: 1,
-          shortlistedCandidates: { $size: { $setDifference: ["$shortlistedApplicantIds", [null]] } },
-          interviewCandidates: { $size: { $setDifference: ["$interviewApplicantIds", [null]] } },
-          rejectedCandidates: { $size: { $setDifference: ["$rejectedApplicantIds", [null]] } },
+          shortlistedCandidates: {
+            $size: { $setDifference: ["$shortlistedApplicantIds", [null]] },
+          },
+          interviewCandidates: {
+            $size: { $setDifference: ["$interviewApplicantIds", [null]] },
+          },
+          rejectedCandidates: {
+            $size: { $setDifference: ["$rejectedApplicantIds", [null]] },
+          },
         },
       },
     ]),
